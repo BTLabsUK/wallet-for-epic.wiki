@@ -1,39 +1,90 @@
-Bug reports, translations and code are all welcome.
+Contributions to LEPIC, lepic-flutter and the app follow the same rules.
 
-## Where things go
+## Before you start
 
-- **Source, issues and merge requests:** GitLab,
-  [gitlab.com/epic-cash-bt/wallet-for-epic](https://gitlab.com/epic-cash-bt/wallet-for-epic).
-  GitHub, [BTLabsUK/wallet-for-epic](https://github.com/BTLabsUK/wallet-for-epic), is an exact
-  read-only copy.
-- **Wallet engine changes** (slates, keys, transactions, Epicbox, the node client) belong in
-  [LEPIC](https://gitlab.com/epic-cash-bt/lepic); binding changes in
-  [lepic-flutter](https://gitlab.com/epic-cash-bt/lepic-flutter).
-- **Security problems** go to **support@btlabs.uk**, never to a public issue.
+1. Build and run the project: [Build from source](Build-from-source) and
+   [Dev environment](Dev-environment).
+2. Read [Architecture](Architecture), [Decisions](https://docs.btlabs.uk/developers/decisions/) and, for security-relevant
+   code, [Security model](https://docs.btlabs.uk/developers/security-model/).
+3. Check which repository the change belongs in: [LEPIC](https://github.com/BTLabsUK/lepic)
+   for wallet logic, [lepic-flutter](https://github.com/BTLabsUK/lepic-flutter)
+   for the binding, [wallet-for-epic](https://github.com/BTLabsUK/wallet-for-epic)
+   for the app.
 
 ## Making a change
 
-1. [Build the app](Building-from-source).
-2. For anything larger than a small fix, open an issue first so we can agree on the approach.
-3. Keep each commit to one logical change.
-4. Before you open a merge request, run `flutter analyze` and `flutter test` in `app/`, or
-   `tools/check.sh` from the repository root.
-5. User-facing text goes through the ARB files in `app/lib/l10n/` (English in `app_en.arb`); run
-   `flutter gen-l10n` after editing them. Other languages may stay untranslated in your change.
-6. Tests that need the network stay opt-in: never add a test that reaches a real node, relay or
-   Tor to the default run.
+- One branch per task, named `<type>/<slug>`, for example `feat/legacy-v3-codec`.
+- Each commit holds one logical change. Keep formatting, renames and refactors apart from changes in
+  behaviour, and stage files by name.
+- Every commit builds and passes the checks below.
+- A change to wire formats, keys, proofs or storage needs golden vectors; see
+  [Testing](Testing#golden-vectors).
+- Logs never contain secrets.
+
+## Checks
+
+LEPIC, from a git checkout:
+
+```bash
+cargo xtask check
+```
+
+The app:
+
+```bash
+cd app
+flutter analyze
+flutter test
+```
+
+`tools/check.sh` runs the full app gate. See [Testing](Testing).
 
 ## Commit messages
 
-One or two plain sentences that say what changed and why, in the present tense, for example
-`Send: the fee line shows before the amount is typed`. Sign your commits off (`git commit -s`) to
-certify the [DCO 1.1](https://developercertificate.org/).
+Commits follow Conventional Commits:
 
-## Translations
+```text
+<type>(<scope>)[!]: <description>
 
-The app speaks English, German, Polish, Russian, Chinese and Thai. Corrections from native
-speakers are especially welcome: open an issue or a merge request against the ARB file.
+<body: what changed and why, wrapped at 72 columns>
 
-The full rules are in
-[CONTRIBUTING.md](https://github.com/BTLabsUK/wallet-for-epic/blob/main/CONTRIBUTING.md); the
-project follows the [Contributor Covenant](https://github.com/BTLabsUK/wallet-for-epic/blob/main/CODE_OF_CONDUCT.md).
+BREAKING CHANGE: <what breaks and how to migrate>
+Signed-off-by: Full Name <email>
+```
+
+- Types: `feat`, `fix`, `perf`, `refactor`, `test`, `docs`, `build`, `ci`, `chore`, `revert`.
+- LEPIC scopes: `primitives`, `crypto`, `keychain`, `slate`, `contact`, `node`, `store`,
+  `transport`, `epicbox`, `wallet`, `telemetry`, `ffi`, `cli`, `xtask`, `conformance`, `fuzz`,
+  `interop`, `deps`, `ci`, `docs`, `repo`. Leave the scope out only when a change spans the whole
+  repository.
+- Description: imperative mood, lowercase first word, no trailing period. The subject line is at
+  most 72 characters.
+- Body: why the change exists and what it affects, including any effect on wire formats, stored
+  data or the public API. A breaking change gets `!` after the scope and a `BREAKING CHANGE:`
+  footer.
+- Describe the correction, never an attack. No exploit detail.
+
+### Commit-message hook
+
+LEPIC ships a `commit-msg` hook that rejects malformed messages. Enable it once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+CI runs the same check, so a skipped hook only moves the failure later.
+
+## Sign-off
+
+Add a sign-off to every commit with `git commit -s`. It certifies the
+[Developer Certificate of Origin 1.1](https://developercertificate.org/): you wrote the change or
+have the right to submit it under the project license (Apache License 2.0).
+
+## Security issues
+
+Do not open a public issue for a vulnerability. Send it privately to support@btlabs.uk; see
+[Security](Report-a-security-issue).
+
+---
+
+On the docs site: [https://docs.btlabs.uk/developers/contributing/](https://docs.btlabs.uk/developers/contributing/)

@@ -1,26 +1,45 @@
 **[Home](Home)**
 
-**Install**
-- [Windows](Install-on-Windows)
-- [Linux](Install-on-Linux)
-- [macOS](Install-on-macOS)
-- [Android](Install-on-Android)
+**Use the wallet**
 
-**Using the wallet**
+- [User guide](User-guide)
+- [Install](Install)
 - [Your first wallet](Your-first-wallet)
-- [Backup and restore](Backup-and-restore)
-- [Receiving](Receiving)
-- [Sending](Sending)
+- [Recovery phrase](Recovery-phrase)
+- [Send and receive](Send-and-receive)
 - [Payment methods](Payment-methods)
-- [Nodes and Epicbox servers](Nodes-and-Epicbox-servers)
-- [Tor and network modes](Tor-and-network-modes)
+- [Addresses](Addresses)
+- [Cancelling a payment](Cancelling-a-payment)
+- [Contacts, pairing and invoices](Contacts-pairing-and-invoices)
 - [Linked devices](Linked-devices)
+- [Nodes and your own node](Nodes-and-your-own-node)
+- [Epicbox](Epicbox)
+- [Tor](Tor)
+- [Network modes](Network-modes)
+- [Privacy](Privacy)
+- [Backups and wallet data](Backups-and-wallet-data)
+- [Restore and move a wallet](Restore-and-move-a-wallet)
 - [Updates](Updates)
-- [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
+- [Advanced settings](Advanced-settings)
+- [How Epic Cash works](How-Epic-Cash-works)
+- [Troubleshooting](Troubleshooting)
+- [FAQ](FAQ)
+- [Glossary](Glossary)
 
-**Developers**
-- [Building from source](Building-from-source)
+**Build the app**
+
+- [Developer guide](Developer-guide)
 - [Architecture](Architecture)
+- [Build from source](Build-from-source)
+- [Build for Linux](Build-for-Linux)
+- [Build for Windows](Build-for-Windows)
+- [Build for Android](Build-for-Android)
+- [Build for macOS and iOS](Build-for-macOS-and-iOS)
+- [Build variants](Build-variants)
+- [Dev environment](Dev-environment)
+- [Testing](Testing)
+- [Releases](Releases)
 - [Contributing](Contributing)
+- [Report a security issue](Report-a-security-issue)
 
-[Downloads](https://epiccash.btlabs.uk/releases/)
+[docs.btlabs.uk](https://docs.btlabs.uk)

@@ -1,54 +1,42 @@
-The first screen offers three ways in.
+The first screen offers **Create a new wallet** and **Restore from phrase**. To bring in a wallet
+you already have, see [Restore](Restore-and-move-a-wallet).
 
-| | Desktop | Phone |
-|---|---|---|
-| **Create a new wallet** | yes | yes |
-| **Restore from phrase** (any Epic Cash wallet's recovery phrase, e.g. from Stack Wallet or Epic Pay) | yes | yes |
-| **Import wallets** from an older Epic Wallet (the GUI wallet) or the `epic` command-line wallet | yes | no |
-
-## Create a new wallet
-
-**Desktop**
-
-1. Choose **Create a new wallet**, give it a name and a password. The password unlocks the wallet
-   on this computer; only the recovery phrase restores the coins.
-2. Make sure nobody can see the screen, then **Reveal phrase**. Write the 24 words on paper, in
-   order.
-3. Tick **I have written down all 24 words** and continue.
-4. Setup asks which node and Epicbox server to use. The defaults (`node.epiccash.com` and
-   `epicbox.epiccash.com`) work for most people; you can change them later.
-
-**Phone**
+## On the desktop
 
 1. Choose **Create a new wallet**.
-2. Choose a 6-digit PIN. You can also unlock with your fingerprint or face, and later switch to
-   a longer passphrase under Settings › Security.
-3. Back up the recovery phrase: Settings › Security › **Back up recovery phrase** shows the words.
-   Write them on paper.
+2. Choose a **password**. It unlocks the wallet on this computer and is asked for every send.
+   New wallets need at least 8 characters.
+3. **Reveal phrase** and write the words on paper, in order. Make sure nobody can see the screen.
+4. Confirm that you have written down all 24 words.
 
-> The recovery phrase is the only way to get your EPIC back if the device is lost or the
-> password or PIN is forgotten. Never store it as a photo, screenshot or file, never type it into
-> a website or chat. Nobody from Epic Cash or BT Labs will ever ask for it.
+Epic Cash Desktop can hold several wallets: **Add a wallet** on the unlock screen, or
+**Settings › All wallets**.
 
-## Restore from a phrase
+The first screen also picks the app data folder. The folder can be changed only before the first
+wallet is added.
 
-Choose **Restore from phrase**, enter the words and choose a password (desktop) or PIN (phone). The
-wallet then scans the blockchain for its coins; the balance appears after that first scan, and the
-payments it finds are labelled **Restored**. More in [Backup and restore](Backup-and-restore).
+## On the phone
 
-## Import from an older Epic wallet (desktop)
+1. Choose **Create a new wallet**.
+2. Choose a **6-digit PIN** and enter it again.
+3. Turn on fingerprint or face unlock if you like. The PIN still works.
+4. Back up the recovery phrase: **Settings › Security › Back up recovery phrase**.
 
-**Import wallets** looks for the folders of older Epic Wallet versions and of the `epic`
-command-line wallet, or lets you pick a folder. Old folders are only read, never changed or
-deleted. Ticked wallets are added to the app, and their history is rebuilt by a chain scan.
+After three wrong PINs the app waits before it checks the next one, and longer after each further
+miss.
 
-Before importing, make sure you have the recovery phrase of every wallet: the app asks you to
-confirm this once.
+## Then
 
-## After the first start
+- Write down the [recovery phrase](Recovery-phrase) before you receive anything.
+- [Receive your first EPIC](Send-and-receive#receive).
+- The wallet connects to a public node and to an Epicbox server by itself. [Nodes](Nodes-and-your-own-node) and
+  [Epicbox](Epicbox) explain how to change them.
 
-- The wallet connects to its node and Epicbox server. Once the node is synced you can
-  [receive](Receiving) and [send](Sending).
-- Desktop: a short tour shows the main pages. Several wallets can live side by side
-  (Settings › All wallets).
-- Everything most people never need is hidden under Settings › **Advanced**, off by default.
+> **Tip**
+>
+> A new wallet starts with one contact, BT LABS' donation address. You can delete it; it is not
+> added again.
+
+---
+
+On the docs site: [https://docs.btlabs.uk/users/first-wallet/](https://docs.btlabs.uk/users/first-wallet/)

@@ -1,34 +1,42 @@
-The app checks for a new version shortly after the wallet opens and from time to time while it
-runs. When one is out it tells you; nothing is installed without your click.
+| Build | How it updates |
+| --- | --- |
+| Android APK from the download page | in the app: **Settings › About** |
+| Windows installer, Linux AppImage | in the app: the sidebar and **Settings › About › Updates** |
+| Google Play | Google Play |
+| macOS (preview) | in the app: the sidebar and **Settings › About › Updates** (from 26.10.23) |
+| iPhone (preview) | download the new version from the page |
+| Builds without Tor | in the app, like the builds with Tor (from 26.10.23; 26.10.21 and older without Tor: install 26.10.23 from the page once) |
 
-| Platform | How it updates |
-|---|---|
-| Windows | **Restart to update** runs the new installer silently, then opens the app again. |
-| Linux | **Restart to update** replaces the AppImage in its folder and starts it again. |
-| macOS | The app opens the new disk image; drag the new app into Applications over the old one. |
-| Android | The app downloads the new APK and hands it to Android, which asks you to install it. |
+## In-app updates
 
-You can also check by hand: Settings › About › Updates (desktop).
+The app reads a signed update file published with each release and checks the signature with keys
+built into the app before it shows or downloads anything. An unsigned, forged, expired or older
+file means "No update information available", and nothing is offered.
 
-## How an update is checked
+The same signed file is published in three places, and the app reads all of them: BT Labs'
+download server (`examples.btlabs.uk`; with Tor on, its onion address), the GitHub copy of BT Labs'
+signed public files, and the latest GitHub release of wallet-for-epic. Each copy is checked against the same keys, and the newest
+valid one is used, so one place being down or blocked never stops an update. The file names the
+builds with Tor and, in a section of its own, the builds without Tor; each build takes only its own.
 
-- The release information is a file signed by BT Labs. The app checks the signature with keys
-  built into it before it reads anything; an unsigned, forged, expired or older file is ignored.
-- The download is checked against the size and SHA-256 the signed file names.
-- On Android, the system itself also insists on the same app, a higher version and the same
-  signing key.
-- A build without Tor only ever updates to a build without Tor, and a Tor build to a Tor build.
-- With Tor on, the app checks and downloads over Tor.
+- **Android:** the app downloads the APK for the phone, checks its size and SHA-256, and hands it to
+  Android's installer, which also insists on the same app, a higher version and the same signing
+  key. The first time, Android asks you to allow installs from Epic Cash Mobile.
+- **Desktop:** when a newer version is out, the sidebar says so. Where the app can install the
+  update by itself, a click downloads it, checks it, and offers **Restart to update**; otherwise it
+  opens the download page. On Windows, an update that did not finish is offered again at the next
+  start. On macOS the app downloads the new disk image, checks it and opens it: drag the app over
+  the old one.
 
-Turn the check off with `update_check = false` in the [settings file](Nodes-and-Epicbox-servers#the-settings-file);
-in the **Node only** and **Kill switch** modes it is off.
+Updates keep your wallets and settings.
 
 ## Versions
 
-Versions are dates: `26.10.25` is year 26, month 10, release 25 of that month. Settings › About
-shows yours. Only the latest release receives fixes.
+The app's version is the year, the month and a patch number: `26.10.21` is a release of October
+2026. **Settings › About** shows it together with the version of the wallet core, for example
+`26.10.21 · core 0.1.0`. What changed in each version is in the
+[changelog](https://examples.btlabs.uk/epic-cash-wallets/changelog/).
 
-## An update that did not finish (Windows)
+---
 
-If the installer was stopped part way, the wallet notices at the next start and offers
-**Try again**.
+On the docs site: [https://docs.btlabs.uk/users/updates/](https://docs.btlabs.uk/users/updates/)

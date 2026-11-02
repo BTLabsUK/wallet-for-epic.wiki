@@ -1,1 +1,1 @@
-Epic Cash Desktop and Epic Cash Mobile · Apache-2.0 · [Source](https://gitlab.com/epic-cash-bt/wallet-for-epic) · Security: support@btlabs.uk
+Generated from the BT LABS documentation, [docs.btlabs.uk](https://docs.btlabs.uk). Edits made here are replaced at the next sync. Security issues: support@btlabs.uk.

@@ -1,67 +1,77 @@
-Both wallets take part in every Epic Cash transaction, so something has to carry the messages
-between them. The app has three families of methods.
+A payment is a handshake between two wallets. The messages between them travel one of three ways.
 
-| Method | How the messages travel | Recipient online? | Desktop | Phone |
-|---|---|---|---|---|
-| **Epicbox** (default) | through an Epicbox server, which holds them until the other wallet opens | no | yes | yes |
-| **Link · HTTP** | straight to the other wallet's web address | yes, open right now | yes | send only |
-| **Link · Tor** | straight to the other wallet's `.onion` address, over Tor | yes, open right now | yes | yes |
-| **Direct · File Transfer** | as files you pass by hand (email, chat, USB stick) | no | yes | yes |
-| **Direct · QR Payment** | as an animated QR code between two phones side by side | both there | no | yes |
+| Method | Both online at once? | Server in between | Apps |
+| --- | --- | --- | --- |
+| **Epicbox** | no | an Epicbox server | both |
+| **Link · HTTP** | yes | none | both |
+| **Link · Tor** | yes | none (Tor) | desktop, Android |
+| **Direct · File Transfer** | no | none | both |
+| **Direct · QR Payment** | side by side | none | phone |
 
-Each method is a switch under Settings › **Transactions** (Payment methods). Epicbox is on by
-default. A method that is off does not appear on Send and Receive. **Send starts on** sets the
-method the Send screen opens with.
+Each method has a switch in **Settings › Transactions**. **Epicbox** is on by default. A method
+that is off does not appear on Send and Receive. **Send starts on** picks the method the Send
+screen opens with.
 
 ## Epicbox
 
-The everyday method. The Epicbox server is a meeting point: it holds a payment sent to you until
-your wallet comes online, and carries your wallet's answer back. The messages are encrypted, and
-Epicbox cannot spend the coins. See [Nodes and Epicbox servers](Nodes-and-Epicbox-servers).
+The everyday way and the default. The Epicbox server holds each message until the other wallet
+comes online, so nobody has to be online at the same time. Messages are encrypted, and the server
+cannot spend anything. See [Epicbox](Epicbox).
 
 ## Link · HTTP and Link · Tor
 
-The payment goes straight to the recipient's own wallet, which has to be open at that moment.
+Straight to the other wallet, with no server in between. The other wallet must be open and
+reachable right now.
 
-- Link · HTTP: a web address such as `http://host:3415`. On desktop, receiving by HTTP uses
-  port 3415, which has to be reachable from outside to be paid from the internet. Off while Tor
-  is on.
-- Link · Tor: a 56-character address ending in `.onion`, reached over Tor, with no ports to open.
-  Needs [Tor](Tor-and-network-modes) on.
+- **Link · HTTP** sends to a web address such as `http://host:3415`. Receiving this way is on the
+  desktop only, and it is off until you turn it on under **Settings › Receiving**. To be paid from
+  outside your own network, the port has to be reachable from the internet.
+- **Link · Tor** sends to an address of 56 characters ending in `.onion`, over Tor. With
+  [Tor](Tor) on, the wallet has its own `.onion` address and can be paid at it, with nothing to
+  open on the router.
+
+If a Link send cannot reach the other wallet, try again later or send the same payment as a file.
 
 ## Direct · File Transfer
 
-The same handshake, carried by hand. Works without Epicbox and without both wallets being online
-at the same time.
+The manual way: the messages travel by hand, for example by email, chat or a USB stick. It works
+without Epicbox and without both wallets being online at the same time.
 
-1. **Sender:** on Send, choose **Direct · File Transfer**, enter the amount and save or share the
-   file (it ends in `.tx`). The coins are locked from now on.
-2. **Recipient:** opens the file under Receive (desktop: Transaction files › **Sign a transaction
-   file**; phone: Direct · File). Their wallet signs it and saves a response file (it ends in
-   `.response`). They send that back.
-3. **Sender:** opens the response file under Receive (desktop: Transaction files › **Finalize a
-   response file**; phone: Direct · File). The wallet finishes and posts the transaction.
+1. **Sender:** on Send, choose **Direct · File Transfer**, enter the amount and save (desktop) or
+   share (phone) the file. It ends in `.tx`. The outputs are locked from now on.
+2. **Recipient:** opens the file, on the desktop under
+   **Receive › Transaction files › Sign a transaction file**, on the phone under
+   **Receive › Direct · File**. The wallet signs it and makes a response file ending in
+   `.response`. They send that file back.
+3. **Sender:** opens the response file, on the desktop under
+   **Receive › Transaction files › Finalize a response file**, on the phone under
+   **Receive › Direct · File**. The wallet finishes the transaction and posts it.
 
-Other Epic Cash wallets have their own names for these steps. If the response never comes, cancel
-the send in Activity to unlock the coins.
+Other Epic Cash wallets have their own names for these steps; the files are the same. If the
+response file never comes, [cancel the send](Cancelling-a-payment) to unlock the outputs.
 
-## Direct · QR Payment (phone)
+## Direct · QR Payment
 
 Two phones next to each other pay with an animated QR code, with no connection between them.
+Each phone needs only its node. Epic Cash Mobile only; the desktop has no camera scanning.
 
 1. **Sender:** on Send, choose **Direct · QR Payment**, enter the amount and tap **Show QR**. The
-   code counts 3, 2, 1 and hides itself after 40 seconds.
-2. **Receiver:** on Receive › Direct · QR, taps **Scan payment QR**, accepts, then shows the reply
-   the same way.
+   code stays hidden until you show it, counts 3, 2, 1, and hides itself again.
+2. **Receiver:** on **Receive › Direct · QR**, tap **Scan payment QR**, accept the payment, then
+   show the reply code the same way.
 3. **Sender:** taps **Scan their reply**. The wallet posts the payment.
 
-Keep the code in the frame until every part is read. Nothing in the code is encrypted, so show it
-only to the person you pay. Screenshots are blocked on the code screen.
+Keep the code in the frame until every part is read: a larger payment is a moving code in several
+parts, and the ring and the count show how far the scan got. Nothing in the code is encrypted, so
+show it only to the person you pay. Screenshots are blocked on the code screen. The send can be
+cancelled until you scan the reply.
 
-## Paying from a wallet that is never online
+## Send defaults
 
-In the **Kill switch** [network mode](Tor-and-network-modes), payments by File Transfer (and QR on
-the phone) can be made and finished but not posted. The wallet shows **Finished, not posted**:
-save the file (or show the QR) and post it from any online Epic Cash wallet with **Post a
-finished payment** (desktop: Receive › Transaction files; phone: the Activity menu). Posting
-needs no key.
+With **Send options** on in [Advanced](Advanced-settings), **Settings › Transactions** also holds which
+outputs a send spends (**Smallest** or **All**) and whether its change is split. See
+[How Epic Cash works](How-Epic-Cash-works#smallest-or-all).
+
+---
+
+On the docs site: [https://docs.btlabs.uk/users/payment-methods/](https://docs.btlabs.uk/users/payment-methods/)
