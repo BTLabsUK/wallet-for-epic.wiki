@@ -12,7 +12,7 @@ or a very small amount, is enough to show almost anything.
 
 ## In scope
 
-Anything in Epic Cash Desktop, Epic Cash Mobile, LEPIC or lepic-flutter that can:
+Anything in BT Wallet, LEPIC or lepic-flutter that can:
 
 - lose or lock funds;
 - leak keys, the recovery phrase or wallet data;

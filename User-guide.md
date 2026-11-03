@@ -1,10 +1,13 @@
-Two wallets for [Epic Cash](https://epiccash.com), made by BT LABS:
+A wallet for [Epic Cash](https://epiccash.com), made by BT LABS. One app for:
 
-- **Epic Cash Desktop** for Windows and Linux, with a preview for macOS.
-- **Epic Cash Mobile** for Android, with a preview for iPhone and iPad.
+- Windows and Linux, with a preview for macOS.
+- Android, with a preview for iPhone and iPad.
 
-Both are the same app with the same wallet core, so they use the same addresses, the same words
-and the same Help. A recovery phrase made in one opens the wallet in the other.
+The desktop app and the phone app use the same wallet core, the same addresses, the same words and
+the same Help. A recovery phrase made in one opens the wallet in the other.
+
+Up to 26.10.24 the app was called Epic Cash Desktop and Epic Cash Mobile.
+[Install](Install#from-epic-cash-desktop-or-epic-cash-mobile) says how to move to BT Wallet.
 
 ## What the wallet does
 
@@ -30,7 +33,7 @@ in the [Glossary](Glossary).
 
 > **Note**
 >
-> The apps are new. Keep your recovery phrase written down, and start with small amounts.
+> The app is new. Keep your recovery phrase written down, and start with small amounts.
 
 ---
 
