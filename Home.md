@@ -14,17 +14,17 @@ The full documentation, with search, is at **[docs.btlabs.uk](https://docs.btlab
 - [Payment methods](Payment-methods): Epicbox, Link · HTTP, Link · Tor, Direct · File Transfer and Direct · QR Payment, and when to use each.
 - [Addresses](Addresses): What an Epicbox, HTTP or Tor address looks like, and how to check one.
 - [Cancelling a payment](Cancelling-a-payment): When Cancel is certain, when it is not, and what happens to the coins.
-- [Contacts, pairing and invoices](Contacts-pairing-and-invoices): Contacts, pairing with a contact once, verifying, and invoices between paired contacts.
-- [Linked devices](Linked-devices): One wallet on two or more of your own devices, kept in step with encrypted notices.
+- [Contacts, pairing and invoices](Contacts-pairing-and-invoices): Contacts, pairing with a contact once, checking the words, payments and files after pairing, and invoices.
+- [Linked devices](Linked-devices): One wallet on two of your own devices, kept in step with encrypted notices.
 - [Nodes and your own node](Nodes-and-your-own-node): What a node does for the wallet, public nodes, the built-in node, and your own node.
 - [Epicbox](Epicbox): The server that carries payments between wallets and holds them while the other wallet is offline.
-- [Tor](Tor): One switch routes the wallet's connections through Tor and gives it its own .onion address.
-- [Network modes](Network-modes): Standard, Tor only and Offline, and what each one lets the wallet reach.
+- [Tor](Tor): What goes through Tor, where it is turned on, and the wallet's own .onion address.
+- [Connection modes](Connection-modes): Normal, Tor only, Node only and Kill switch, and what each one lets the wallet reach.
 - [Privacy](Privacy): What is on the blockchain, what the wallet sends and to whom, and what never leaves the device.
 - [Backups and wallet data](Backups-and-wallet-data): The recovery phrase backs up the money; the wallet data file backs up everything else.
 - [Restore and move a wallet](Restore-and-move-a-wallet): Restore from the recovery phrase, bring back wallet data, and import wallets from older Epic Cash apps.
 - [Updates](Updates): How each build gets new versions, and how the app checks an update before installing it.
-- [Advanced settings](Advanced-settings): The switches that add the parts most people never need, and the experimental features.
+- [Advanced settings](Advanced-settings): The switches that add the parts most people never need.
 - [How Epic Cash works](How-Epic-Cash-works): Why both wallets take part, confirmations, outputs and change, fees.
 - [Troubleshooting](Troubleshooting): The usual causes when something goes wrong, and what to do.
 - [FAQ](FAQ): Short answers to common questions about BT Wallet.

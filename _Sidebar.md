@@ -15,7 +15,7 @@
 - [Nodes and your own node](Nodes-and-your-own-node)
 - [Epicbox](Epicbox)
 - [Tor](Tor)
-- [Network modes](Network-modes)
+- [Connection modes](Connection-modes)
 - [Privacy](Privacy)
 - [Backups and wallet data](Backups-and-wallet-data)
 - [Restore and move a wallet](Restore-and-move-a-wallet)
