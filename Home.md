@@ -25,6 +25,7 @@ The full documentation, with search, is at **[docs.btlabs.uk](https://docs.btlab
 - [Restore and move a wallet](Restore-and-move-a-wallet): Restore from the recovery phrase, bring back wallet data, and import wallets from older Epic Cash apps.
 - [Updates](Updates): How each build gets new versions, and how the app checks an update before installing it.
 - [Advanced settings](Advanced-settings): The switches that add the parts most people never need.
+- [The settings file](The-settings-file): The file that holds the Node and Epicbox lists and three switches.
 - [How Epic Cash works](How-Epic-Cash-works): Why both wallets take part, confirmations, outputs and change, fees.
 - [Troubleshooting](Troubleshooting): The usual causes when something goes wrong, and what to do.
 - [FAQ](FAQ): Short answers to common questions about BT Wallet.

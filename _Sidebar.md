@@ -21,6 +21,7 @@
 - [Restore and move a wallet](Restore-and-move-a-wallet)
 - [Updates](Updates)
 - [Advanced settings](Advanced-settings)
+- [The settings file](The-settings-file)
 - [How Epic Cash works](How-Epic-Cash-works)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
